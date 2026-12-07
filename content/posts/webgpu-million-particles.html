@@ -1,0 +1,148 @@
+<p>我一直觉得，「100 万粒子」是一个很适合用来理解 GPU 编程的题目。它足够炫，但又不只是炫：你需要处理缓冲区、并行计算、渲染管线和性能测量，几乎覆盖了 WebGPU 的所有核心概念。</p>
+
+<p>这篇文章记录我用 WebGPU 把一个 100 万粒子的引力场跑进浏览器的过程。目标很简单：<strong>在 60fps 下，让 100 万个粒子实时响应鼠标和重力场。</strong> 最终在一台 M2 MacBook Air 上，帧率稳定在 58–60fps；同一份逻辑用 Canvas 2D 只能跑到 12fps 左右。</p>
+
+<h2 id="why-webgpu">为什么是 WebGPU</h2>
+
+<p>WebGL 也能画粒子，但它本质上是为图形设计的：你要把计算伪装成纹理，把数据编码成颜色，再在片元着色器里绕来绕去。WebGPU 则直接提供了两类能力：</p>
+
+<ul>
+  <li><strong>Compute Shader</strong>：把 GPU 当成通用并行计算器，直接读写 storage buffer。</li>
+  <li><strong>Render Pipeline</strong>：显式的管线状态、绑定组和命令编码，行为更可预测。</li>
+</ul>
+
+<p>对粒子系统来说，这意味着物理更新和渲染可以共享同一份 GPU 缓冲区，不需要每帧把 100 万个粒子的位置从 CPU 传到 GPU。仅这一项，就足以让性能相差一个数量级。</p>
+
+<h2 id="setup">初始化：先拿到设备和队列</h2>
+
+<p>WebGPU 的入口是 <code>navigator.gpu</code>。先请求适配器和设备，再配置 canvas：</p>
+
+<pre><code>const adapter = await navigator.gpu.requestAdapter({
+  powerPreference: "high-performance"
+});
+
+const device = await adapter.requestDevice();
+
+const context = canvas.getContext("webgpu");
+const format = navigator.gpu.getPreferredCanvasFormat();
+
+context.configure({
+  device,
+  format,
+  alphaMode: "premultiplied"
+});</code></pre>
+
+<p>建议在初始化阶段就监听 <code>device.lost</code>。GPU 进程崩溃、驱动更新、标签页被系统回收，都会导致设备丢失。一个可靠的页面应该能提示用户刷新，而不是静默黑屏。</p>
+
+<h2 id="data-layout">数据布局：一个结构体数组</h2>
+
+<p>粒子状态包含位置、速度、生命周期和一个随机种子。为了减少缓冲区数量，我把它们打包成一个 32 字节的结构体：</p>
+
+<pre><code>struct Particle {
+  position : vec2&lt;f32&gt;,
+  velocity : vec2&lt;f32&gt;,
+  life     : f32,
+  seed     : f32,
+  _pad     : vec2&lt;f32&gt;,
+};</code></pre>
+
+<p>WebGPU 对结构体对齐很严格。一个常见错误是让 <code>vec2</code> 紧跟着 <code>f32</code>，结果 WGSL 的布局和 JavaScript 端的 <code>Float32Array</code> 对不上，粒子全部挤在原点。我的建议是：<strong>显式补齐到 16 字节的倍数，并在 JS 端用常量注释每个字段的偏移。</strong></p>
+
+<pre><code>const STRIDE = 32;
+const OFFSET = {
+  position: 0,
+  velocity: 8,
+  life: 16,
+  seed: 20,
+  _pad: 24
+};</code></pre>
+
+<p>这里不再单独存颜色，而是在着色器里根据 <code>seed</code> 和 <code>life</code> 实时计算。少一个 <code>vec4</code>，每个粒子省下 16 字节；100 万粒子就是 16MB 的显存带宽。</p>
+
+<h2 id="compute">Compute Shader：每帧更新 100 万个粒子</h2>
+
+<p>物理更新放在 compute pass 里。每个线程负责一个粒子，读取当前位置，计算引力与阻尼，再写回缓冲区。核心逻辑只有十几行：</p>
+
+<pre><code>@group(0) @binding(0) var&lt;storage, read_write&gt; particles: array&lt;Particle&gt;;
+@group(0) @binding(1) var&lt;uniform&gt; params: Params;
+
+@compute @workgroup_size(256)
+fn main(@builtin(global_invocation_id) id: vec3&lt;u32&gt;) {
+  let index = id.x;
+  if (index &gt;= params.count) { return; }
+
+  var p = particles[index];
+  let toCenter = params.center - p.position;
+  let dist = max(length(toCenter), 0.001);
+  let force = normalize(toCenter) * (params.gravity / (dist * dist));
+
+  p.velocity += force * params.deltaTime;
+  p.velocity *= params.damping;
+  p.position += p.velocity * params.deltaTime;
+  p.life -= params.deltaTime;
+
+  particles[index] = p;
+}</code></pre>
+
+<p>这里有两个性能细节。第一，<code>workgroup_size(256)</code> 不是魔法数字，它和 GPU 的 warp/wave 大小有关；在 M 系列芯片上 256 表现不错，在部分 Windows 独显上 128 更稳。第二，把 <code>params</code> 放进 uniform buffer，而不是给每个粒子传参，能显著减少带宽。</p>
+
+<h2 id="render">渲染：把粒子画成有体积的光点</h2>
+
+<p>渲染管线使用实例化绘制。每个粒子是一个四边形，在顶点着色器里根据位置偏移，片元着色器里画一个带软边的圆：</p>
+
+<pre><code>@vertex
+fn vs_main(@builtin(vertex_index) vi: u32,
+           @builtin(instance_index) ii: u32) -&gt; VertexOutput {
+  var corners = array&lt;vec2&lt;f32&gt;, 6&gt;(
+    vec2(-1.0, -1.0), vec2( 1.0, -1.0), vec2(-1.0,  1.0),
+    vec2(-1.0,  1.0), vec2( 1.0, -1.0), vec2( 1.0,  1.0)
+  );
+  let particle = particles[ii];
+  let size = 0.6 + particle.seed * 1.8;
+  let offset = corners[vi] * size;
+  var out: VertexOutput;
+  out.position = params.viewProjection * vec4(particle.position + offset, 0.0, 1.0);
+  out.uv = corners[vi];
+  let base = mix(vec3(0.1, 0.85, 1.0), vec3(0.65, 0.45, 1.0), particle.seed);
+  out.color = vec4(base, clamp(particle.life, 0.0, 1.0));
+  return out;
+}</code></pre>
+
+<p>片元着色器里用 <code>smoothstep</code> 做一个柔和的 alpha 衰减，再叠加 additive blending。这样粒子重叠的地方会自然变亮，形成类似星云的效果，而不是一堆硬边小方块。</p>
+
+<h2 id="performance">性能：从 12fps 到 60fps</h2>
+
+<p>我在同一台机器上做了对比。测试场景是 100 万粒子、每帧一次物理更新、画布 1440×900：</p>
+
+<table>
+  <thead><tr><th>方案</th><th>平均帧率</th><th>每帧 CPU 时间</th><th>备注</th></tr></thead>
+  <tbody>
+    <tr><td>Canvas 2D + JS 物理</td><td>12 fps</td><td>68 ms</td><td>逐粒子绘制，主线程饱和</td></tr>
+    <tr><td>WebGL + 纹理编码</td><td>34 fps</td><td>21 ms</td><td>需要 ping-pong 纹理</td></tr>
+    <tr><td>WebGPU + Compute</td><td>58–60 fps</td><td>&lt; 2 ms</td><td>物理与渲染都在 GPU</td></tr>
+  </tbody>
+</table>
+
+<p>真正拉开差距的不是绘制，而是「数据不需要回传 CPU」。在 WebGL 方案里，为了在 JS 里做碰撞或引力，我不得不每帧 <code>readPixels</code>，这会强制同步 GPU 和 CPU，直接把帧率拉到 30 以下。WebGPU 的 compute pass 让整个更新留在显存里，CPU 只负责提交命令。</p>
+
+<h2 id="pitfalls">三个值得提前知道的坑</h2>
+
+<h3>1. 不要每帧创建 bind group</h3>
+
+<p>绑定组是相对昂贵的对象。把不变化的 bind group 缓存起来，只在缓冲区重建时更新。这个改动在我的测试里减少了约 15% 的 CPU 开销。</p>
+
+<h3>2. 注意 canvas 的尺寸与 DPR</h3>
+
+<p><code>canvas.width</code> 是物理像素，CSS 宽高是逻辑像素。高分屏上如果只设置 CSS 尺寸，画面会糊；如果只设置 <code>canvas.width</code>，布局会错。正确做法是两者都设，并把 DPR 限制在 2 以内。</p>
+
+<h3>3. 设备丢失不是异常，是常态</h3>
+
+<p>尤其在移动端，切后台、内存压力、驱动重置都会触发 <code>device.lost</code>。监听它，暂停渲染循环，给用户一个「重新连接」按钮。不要假设 GPU 会一直可用。</p>
+
+<h2 id="conclusion">写在最后</h2>
+
+<p>WebGPU 最迷人的地方，不是它能画出更炫的效果，而是它把「计算」和「渲染」放在了同一个可编程的舞台上。你可以在同一个帧里更新 100 万个粒子的物理状态，再立刻把它们画出来，中间没有一次回传。</p>
+
+<p>如果你也想上手，我的建议是从一个很小的 compute shader 开始：先让 1000 个粒子动起来，再逐步加量。不要一上来就做 100 万，因为调试 GPU 代码的成本，和调试普通 JavaScript 完全不是一个量级。</p>
+
+<p>完整代码和可运行的 Demo 我会整理到 GitHub。等我下一个周末。</p>

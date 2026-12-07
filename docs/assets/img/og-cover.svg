@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#05070d"/>
+      <stop offset=".55" stop-color="#081120"/>
+      <stop offset="1" stop-color="#0d0a1c"/>
+    </linearGradient>
+    <linearGradient id="accent" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#42f5ff"/>
+      <stop offset=".55" stop-color="#9ffaff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="82%" cy="18%" r="55%">
+      <stop offset="0" stop-color="#42f5ff" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#42f5ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="grid" width="56" height="56" patternUnits="userSpaceOnUse">
+      <path d="M56 0H0v56" fill="none" stroke="#86b7d8" stroke-width=".8" opacity=".1"/>
+    </pattern>
+  </defs>
+
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <rect width="1200" height="630" fill="url(#grid)"/>
+  <rect width="1200" height="630" fill="url(#glow)"/>
+
+  <g opacity=".4" stroke="#42f5ff" fill="none">
+    <circle cx="1010" cy="120" r="210" stroke-width="1"/>
+    <circle cx="1010" cy="120" r="160" stroke-width="1" stroke-dasharray="2 10"/>
+    <circle cx="1010" cy="120" r="110" stroke-width="1"/>
+  </g>
+
+  <g transform="translate(72 66)">
+    <path d="M24 0 44 11.5v23L24 46 4 34.5v-23L24 0Z" fill="none" stroke="#42f5ff" stroke-width="1.4"/>
+    <path d="M16 34V13l16 20V13" fill="none" stroke="#42f5ff" stroke-width="2" stroke-linejoin="bevel"/>
+  </g>
+  <text x="132" y="98" font-family="Bahnschrift, 'Segoe UI', sans-serif" font-size="27" font-weight="700" letter-spacing="7" fill="#e9f1ff">NOVA<tspan fill="#a78bfa">//</tspan><tspan fill="#8593aa" font-family="Consolas, monospace" font-size="15" letter-spacing="4">LOG</tspan></text>
+
+  <text x="72" y="232" font-family="Consolas, 'Cascadia Code', monospace" font-size="13" letter-spacing="5" fill="#42f5ff">CREATIVE DEVELOPER / AI EXPLORER</text>
+
+  <text x="68" y="330" font-family="'Segoe UI Variable Display', 'Microsoft YaHei', sans-serif" font-size="76" font-weight="700" letter-spacing="-4" fill="#e9f1ff">把复杂的世界，</text>
+  <text x="68" y="416" font-family="'Segoe UI Variable Display', 'Microsoft YaHei', sans-serif" font-size="76" font-weight="700" letter-spacing="-4" fill="url(#accent)">写成可运行的代码。</text>
+
+  <text x="72" y="482" font-family="Consolas, 'Cascadia Code', monospace" font-size="15" letter-spacing="2" fill="#8593aa">AI AGENTS · WEBGPU · EDGE COMPUTING · DESIGN SYSTEMS</text>
+
+  <g transform="translate(72 534)">
+    <rect width="240" height="42" fill="none" stroke="#2b3d58"/>
+    <circle cx="22" cy="21" r="4" fill="#b8ff5a"/>
+    <text x="38" y="26" font-family="Consolas, monospace" font-size="11" letter-spacing="2" fill="#b8ff5a">SYSTEM ONLINE</text>
+  </g>
+
+  <text x="1128" y="590" text-anchor="end" font-family="Consolas, monospace" font-size="12" letter-spacing="4" fill="#52657e">DIGITAL GARDEN — 2026</text>
+
+  <g opacity=".7">
+    <path d="M920 250h-70M920 250v70" stroke="#42f5ff" fill="none"/>
+    <path d="M1128 470h-60M1128 470v-60" stroke="#a78bfa" fill="none"/>
+  </g>
+</svg>

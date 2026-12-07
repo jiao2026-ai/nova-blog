@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://jiao2026-ai.github.io/nova-blog/sitemap.xml

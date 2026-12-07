@@ -1,0 +1,259 @@
+{
+  "site": {
+    "name": "NOVA",
+    "fullName": "Jiao",
+    "handle": "jiao2026-ai",
+    "role": "Creative Developer · AI Explorer",
+    "tagline": "把复杂的世界，写成可运行的代码。",
+    "description": "Jiao 的数字花园：关于 AI Agent、WebGPU、边缘计算与产品设计的长期笔记。保持好奇，持续构建。",
+    "keywords": "个人博客, AI Agent, WebGPU, 前端开发, 边缘计算, 设计系统, 开源",
+    "url": "https://jiao2026-ai.github.io/nova-blog/",
+    "repo": "https://github.com/jiao2026-ai",
+    "email": "jiao2026-ai@users.noreply.github.com",
+    "location": "China",
+    "timezone": "UTC+8",
+    "avatar": "assets/img/avatar-j.svg",
+    "githubUser": "jiao2026-ai",
+    "twitter": "",
+    "startYear": 2019,
+    "footerNote": "保持好奇，持续构建。",
+    "oauth": {
+      "enabled": false,
+      "clientId": "",
+      "workerUrl": "",
+      "scope": "read:user",
+      "callbackPath": "oauth-callback.html"
+    },
+    "giscus": {
+      "enabled": false,
+      "repo": "",
+      "repoId": "",
+      "category": "Announcements",
+      "categoryId": "",
+      "mapping": "pathname",
+      "reactionsEnabled": "1",
+      "inputPosition": "top",
+      "theme": "transparent_dark",
+      "lang": "zh-CN"
+    }
+  },
+  "stats": [
+    {
+      "value": "01",
+      "label": "年公开构建",
+      "en": "BUILDING"
+    },
+    {
+      "value": "06",
+      "label": "公开笔记",
+      "en": "ESSAYS"
+    },
+    {
+      "value": "01",
+      "label": "公开项目",
+      "en": "PROJECTS"
+    },
+    {
+      "value": "∞",
+      "label": "持续学习",
+      "en": "CURIOSITY"
+    }
+  ],
+  "stack": [
+    "TypeScript",
+    "React",
+    "Next.js",
+    "WebGPU",
+    "Rust",
+    "Python",
+    "LLM Agents",
+    "Edge Runtime",
+    "Figma",
+    "Three.js",
+    "PostgreSQL",
+    "Cloudflare"
+  ],
+  "projects": [
+    {
+      "name": "ORBIT UI",
+      "tag": "DESIGN SYSTEM",
+      "description": "一套为高密度数据产品打造的暗色设计系统，42 个组件，支持主题令牌与无障碍访问。",
+      "meta": [
+        "42 components",
+        "WCAG AA",
+        "Open source"
+      ],
+      "link": "https://github.com/jiao2026-ai",
+      "accent": "cyan"
+    },
+    {
+      "name": "PULSE AGENT",
+      "tag": "AI / TOOLING",
+      "description": "会自己拆解任务、调用工具、写周报的本地优先 Agent。300 行核心代码，可插拔工具链。",
+      "meta": [
+        "Local-first",
+        "Tool calling",
+        "TypeScript"
+      ],
+      "link": "https://github.com/jiao2026-ai",
+      "accent": "violet"
+    },
+    {
+      "name": "EDGEKIT",
+      "tag": "INFRASTRUCTURE",
+      "description": "面向边缘运行时的小型工具集：KV 缓存、流式响应、灰度开关，冷启动低于 8ms。",
+      "meta": [
+        "< 8ms cold start",
+        "Edge",
+        "MIT"
+      ],
+      "link": "https://github.com/jiao2026-ai",
+      "accent": "lime"
+    }
+  ],
+  "posts": [
+    {
+      "slug": "agent-that-writes-weekly-report",
+      "title": "我用 300 行代码，造了一个会自己写周报的 Agent",
+      "excerpt": "不是又一个套壳聊天框。从任务拆解、工具调用到记忆压缩，拆解一个真正能交付结果的 Agent 最小闭环。",
+      "date": "2026-11-30",
+      "displayDate": "2026.11.30",
+      "readTime": "9 min",
+      "category": "AI / Agent",
+      "tags": [
+        "Agent",
+        "LLM",
+        "TypeScript"
+      ],
+      "cover": "agent",
+      "featured": true,
+      "number": "01",
+      "file": "agent-that-writes-weekly-report.html"
+    },
+    {
+      "slug": "webgpu-million-particles",
+      "title": "WebGPU 上手：把 100 万粒子装进浏览器",
+      "excerpt": "从 Compute Shader 到渲染管线，一次把 GPU 当成通用计算器的尝试。附完整代码与性能对比。",
+      "date": "2026-11-18",
+      "displayDate": "2026.11.18",
+      "readTime": "12 min",
+      "category": "前端 / 图形",
+      "tags": [
+        "WebGPU",
+        "WGSL",
+        "Performance"
+      ],
+      "cover": "webgpu",
+      "featured": true,
+      "number": "02",
+      "file": "webgpu-million-particles.html"
+    },
+    {
+      "slug": "edge-first-inference",
+      "title": "Edge First：把推理搬到离用户 10 毫秒的地方",
+      "excerpt": "当模型越来越大，为什么我们反而要把计算推向边缘？一次关于延迟、成本与隐私的架构取舍。",
+      "date": "2026-11-06",
+      "displayDate": "2026.11.06",
+      "readTime": "7 min",
+      "category": "工程 / 架构",
+      "tags": [
+        "Edge",
+        "Inference",
+        "Architecture"
+      ],
+      "cover": "edge",
+      "featured": true,
+      "number": "03",
+      "file": "edge-first-inference.html"
+    },
+    {
+      "slug": "design-system-is-a-language",
+      "title": "设计系统不是组件库，而是一套决策语言",
+      "excerpt": "组件解决「长什么样」，设计系统解决「为什么这样」。聊聊令牌、约束和团队共识的真正价值。",
+      "date": "2026-10-22",
+      "displayDate": "2026.10.22",
+      "readTime": "6 min",
+      "category": "设计 / 系统",
+      "tags": [
+        "Design System",
+        "Tokens",
+        "Product"
+      ],
+      "cover": "design",
+      "featured": false,
+      "number": "04",
+      "file": "design-system-is-a-language.html"
+    },
+    {
+      "slug": "one-year-of-open-source",
+      "title": "开源一年，我学到的 7 件事",
+      "excerpt": "从第一个 Issue 到第一个企业用户：关于维护、拒绝、文档和社区的真诚复盘。",
+      "date": "2026-10-09",
+      "displayDate": "2026.10.09",
+      "readTime": "8 min",
+      "category": "开源 / 成长",
+      "tags": [
+        "Open Source",
+        "Community",
+        "Career"
+      ],
+      "cover": "opensource",
+      "featured": false,
+      "number": "05",
+      "file": "one-year-of-open-source.html"
+    },
+    {
+      "slug": "building-this-digital-garden",
+      "title": "从 0 到 1 搭建我的数字花园",
+      "excerpt": "为什么在 2026 年还要手写一个静态博客？关于内容主权、极简架构和长期主义的答案。",
+      "date": "2026-09-28",
+      "displayDate": "2026.09.28",
+      "readTime": "5 min",
+      "category": "随笔 / 构建",
+      "tags": [
+        "Static Site",
+        "GitHub Pages",
+        "Writing"
+      ],
+      "cover": "garden",
+      "featured": false,
+      "number": "06",
+      "file": "building-this-digital-garden.html"
+    }
+  ],
+  "now": [
+    {
+      "label": "正在构建",
+      "value": "一个本地优先的 AI 知识库"
+    },
+    {
+      "label": "正在阅读",
+      "value": "《The Art of Doing Science and Engineering》"
+    },
+    {
+      "label": "正在学习",
+      "value": "Rust + WebAssembly"
+    },
+    {
+      "label": "开放合作",
+      "value": "AI 产品 / 设计工程 / 开源"
+    }
+  ],
+  "social": [
+    {
+      "label": "GitHub",
+      "href": "https://github.com/jiao2026-ai",
+      "icon": "github"
+    },
+    {
+      "label": "Email",
+      "href": "mailto:jiao2026-ai@users.noreply.github.com",
+      "icon": "mail"
+    },
+    {
+      "label": "RSS",
+      "href": "feed.xml",
+      "icon": "rss"
+    }
+  ]
+}

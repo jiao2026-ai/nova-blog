@@ -1,0 +1,136 @@
+<p>过去半年，我一直在回答同一个问题：<strong>Agent 到底能不能真的完成一件工作，而不只是陪人聊天？</strong></p>
+
+<p>为了不让自己停留在概念层面，我给自己设了一个很小的目标：每周五下午，让一个 Agent 自动读取我这一周的 Git 提交、Linear 任务和会议纪要，生成一份可以直接发给团队的周报。它必须能自己找信息、自己判断什么重要、自己承认哪里不确定。</p>
+
+<p>最后的核心代码大约 300 行。不是因为它简单，而是因为我把所有不必要的部分都删掉了。下面是我认为一个「能交付结果」的 Agent 最小闭环。</p>
+
+<h2 id="not-a-chatbox">不是聊天框，而是一条工作流</h2>
+
+<p>大多数 Agent Demo 的失败，从第一行代码就开始了：它们把 LLM 当成一个更聪明的函数，输入一句话，期待输出一个完美答案。但真实工作不是问答，而是一连串带有不确定性的动作：</p>
+
+<ul>
+  <li>先确认目标：这份周报是给谁看的？需要多长？</li>
+  <li>再收集材料：提交记录、任务状态、会议结论分别在哪里？</li>
+  <li>然后做取舍：哪些事情值得写，哪些只是噪音？</li>
+  <li>最后组织表达：先结论，再证据，最后风险。</li>
+</ul>
+
+<p>这四步里，只有最后一步是纯粹的「生成」。前三步需要工具、状态和判断。所以我的 Agent 不是一个巨大的 prompt，而是一个很小的状态机：<strong>Plan → Act → Observe → Reflect → Write</strong>。</p>
+
+<blockquote>
+  <p>一个好的 Agent，不是一次给出正确答案，而是知道下一步该去哪里找答案。</p>
+</blockquote>
+
+<h2 id="minimal-loop">最小闭环：目标、工具、记忆</h2>
+
+<p>我把整个系统拆成三个模块，每个模块只做一件事。</p>
+
+<h3>1. 目标：把模糊需求变成可验收的清单</h3>
+
+<p>用户输入往往只有一句「帮我写周报」。直接交给模型，它会写出一篇正确的废话。我的做法是先让模型生成一份结构化的任务清单：</p>
+
+<pre><code>{
+  "audience": "10 人产品研发团队",
+  "tone": "直接、具体、不邀功",
+  "sections": ["本周交付", "关键决策", "风险与阻塞", "下周计划"],
+  "must_include": ["支付链路灰度", "Agent 评测集"],
+  "max_words": 600
+}</code></pre>
+
+<p>这份 JSON 就是验收标准。后面的每一步，都要能回答「它是否服务于这份清单」。这听起来很笨，但它把「写得好不好」这种主观判断，变成了「有没有覆盖」这种可以检查的问题。</p>
+
+<h3>2. 工具：少而明确</h3>
+
+<p>我只给了 Agent 四个工具：</p>
+
+<table>
+  <thead><tr><th>工具</th><th>作用</th><th>失败时的行为</th></tr></thead>
+  <tbody>
+    <tr><td><code>list_commits</code></td><td>读取本周提交与变更摘要</td><td>返回空数组，不编造</td></tr>
+    <tr><td><code>list_issues</code></td><td>读取任务状态与负责人</td><td>标注「任务系统不可用」</td></tr>
+    <tr><td><code>search_notes</code></td><td>检索会议纪要片段</td><td>返回最相关的 3 条</td></tr>
+    <tr><td><code>ask_human</code></td><td>向用户确认关键事实</td><td>暂停并等待</td></tr>
+  </tbody>
+</table>
+
+<p>工具越少，模型越不容易在「该用哪个」上犯错。每个工具都有严格的输入 schema 和超时时间；失败时返回结构化错误，而不是抛异常。Agent 需要知道「工具失败了」，而不是假装一切正常。</p>
+
+<h3>3. 记忆：只保留决策，不保留全文</h3>
+
+<p>周报不需要记住三个月的聊天记录。它只需要记住两类东西：<strong>已经确认的事实</strong>，以及<strong>已经做过的取舍</strong>。我用一个很朴素的 JSON 文件存这些内容：</p>
+
+<pre><code>type Memory = {
+  facts: Array&lt;{ key: string; value: string; source: string }&gt;;
+  decisions: Array&lt;{ topic: string; choice: string; reason: string }&gt;;
+  open_questions: string[];
+};</code></pre>
+
+<p>每次运行结束，Agent 会把新的决策写回 Memory；下次运行时，它先读 Memory，再决定要不要重新查资料。这样既控制了上下文长度，也让它的判断具有连续性。</p>
+
+<h2 id="code-skeleton">代码骨架：一个 40 行的循环</h2>
+
+<p>真正让 Agent 跑起来的，是一个很朴素的循环。下面是 TypeScript 版本的骨架：</p>
+
+<pre><code>async function run(goal: Goal, memory: Memory) {
+  const plan = await planner(goal, memory);
+  let step = 0;
+
+  while (step &lt; MAX_STEPS) {
+    const action = await decide(plan, memory);
+
+    if (action.type === "finish") {
+      return await writeReport(goal, memory);
+    }
+
+    if (action.type === "ask_human") {
+      const answer = await askHuman(action.question);
+      memory.facts.push({ key: action.key, value: answer, source: "human" });
+      continue;
+    }
+
+    const result = await tools[action.tool](action.input);
+    memory.facts.push(...normalize(result, action.tool));
+
+    if (result.error) {
+      memory.open_questions.push(result.error);
+    }
+
+    step++;
+  }
+
+  return await writeReport(goal, memory);
+}</code></pre>
+
+<p>它没有魔法。真正需要打磨的是 <code>decide</code> 函数：什么时候继续查、什么时候停下来写、什么时候承认信息不足。我的做法是给模型一个显式的「预算」：最多 8 步、最多调用 3 次同一个工具、遇到关键事实缺失必须 <code>ask_human</code>。</p>
+
+<h2 id="tool-calling">工具调用不是万能药</h2>
+
+<p>我踩过最深的坑，是让 Agent 自己决定工具参数。它会把「本周」理解成「最近 7 天」，也会把「支付链路」匹配到三个月前的旧项目。后来我加了三条约束：</p>
+
+<ol>
+  <li><strong>时间由系统注入。</strong> 不让模型猜今天几号，直接把 <code>week_start</code> 和 <code>week_end</code> 放进上下文。</li>
+  <li><strong>实体先对齐再查询。</strong> 先用一个轻量的匹配步骤，把「支付链路」映射到项目 ID，匹配不确定时询问用户。</li>
+  <li><strong>结果必须带来源。</strong> 每一条事实都要记录来自哪个工具、哪条记录。写周报时，没有来源的句子不允许出现。</li>
+</ol>
+
+<p>第三条尤其重要。它让 Agent 的输出从「听起来很对」变成「可以追溯」。当读者问「这个数据哪来的」，它能给出 commit hash 或 issue 链接，而不是一段自信的幻觉。</p>
+
+<h2 id="say-no">让 Agent 学会说「我做不到」</h2>
+
+<p>我最喜欢的一次运行，是 Agent 拒绝写周报。它发现任务系统返回了 401，会议纪要检索为空，于是输出了这样一段话：</p>
+
+<blockquote>
+  <p>本周只能确认 3 项已合并的提交。任务系统授权失效，会议纪要未找到。建议先修复 Linear token，再生成完整周报。</p>
+</blockquote>
+
+<p>这比一篇编造得很漂亮的周报有价值得多。为了让这种行为稳定出现，我在系统提示里明确写了：<strong>信息不足时，先报告缺口，再给最小可用版本。</strong> 并且在评估集里专门加入「工具失败」「数据为空」「日期歧义」三类案例。</p>
+
+<h2 id="what-i-learned">我学到的三件事</h2>
+
+<p>第一，Agent 的可靠性不来自更大的模型，而来自更小的动作空间。每一步都足够小、足够可验证，整体才会稳。</p>
+
+<p>第二，记忆不是越多越好。保留决策和来源，比保留全文更有用。</p>
+
+<p>第三，也是最重要的：<strong>把「不确定」当成一等公民。</strong> 一个能说「我不知道」的 Agent，才值得被放进真实工作流。</p>
+
+<p>下一步，我想把这套骨架做成一个可复用的开源模板：自带评估集、工具注册器和可视化 trace。如果你也在做类似的东西，欢迎来 GitHub 一起聊。</p>

@@ -1,0 +1,98 @@
+<p>在 2026 年，做一个静态博客似乎是一件很复古的事。我们有 Notion、有 Substack、有各种一键生成的内容平台，为什么还要自己写 HTML 和 CSS？</p>
+
+<p>答案不是「因为酷」，而是因为我想要一种更可控的长期资产：内容属于我，结构属于我，阅读体验也属于我。这个数字花园，就是我对「内容主权」的一次小小实践。</p>
+
+<h2 id="why-static">为什么是静态</h2>
+
+<p>在动手之前，我列了三张清单：我需要的、我不需要的、我绝对不想要的。</p>
+
+<table>
+  <thead><tr><th>我需要</th><th>我不需要</th><th>我绝对不想要</th></tr></thead>
+  <tbody>
+    <tr><td>Markdown 写作</td><td>实时协作编辑</td><td>被平台算法决定谁能看到</td></tr>
+    <tr><td>代码高亮、数学公式</td><td>复杂 CMS</td><td>为了加载一篇文章请求 2MB JS</td></tr>
+    <tr><td>RSS、SEO、自定义域名</td><td>用户登录系统（除 OAuth 外）</td><td>把文章锁在某个 App 里</td></tr>
+    <tr><td>版本控制、可回滚</td><td>花哨的拖拽编辑器</td><td>每月付费才能导出</td></tr>
+  </tbody>
+</table>
+
+<p>静态站点几乎完美匹配这份清单。它没有数据库、没有服务端运行时、没有需要打补丁的依赖。构建产物就是一堆 HTML、CSS 和图片，放在 GitHub Pages 上，十年后大概率还能打开。</p>
+
+<h2 id="architecture">架构：足够小，才足够久</h2>
+
+<p>整个站点只有一个构建脚本和一份配置文件：</p>
+
+<pre><code>tech-blog/
+├── site.json          # 站点信息、文章元数据、OAuth 配置
+├── build.py           # 纯 Python 构建，无第三方依赖
+├── templates/         # base / home / post
+├── content/posts/     # 文章正文（HTML 片段）
+├── assets/            # CSS、JS、SVG
+├── oauth-worker/      # 可选的 GitHub OAuth 代理
+└── docs/              # 构建产物，GitHub Pages 发布目录</code></pre>
+
+<p>没有 React，没有打包器，没有 node_modules。浏览器直接加载 ES5 级别的 JavaScript，CSS 用原生变量和 grid。构建时间不到 200 毫秒，部署就是一次 <code>git push</code>。</p>
+
+<p>这不是为了炫耀「极简」，而是为了降低未来的维护成本。我希望两年后回来改一篇文章时，不需要先修复 40 个依赖漏洞。</p>
+
+<h2 id="design">设计：让技术有温度</h2>
+
+<p>「科技风」很容易做成两种极端：要么是廉价的霓虹赛博朋克，要么是冷冰冰的开发者文档。我想要的是第三种：<strong>有秩序的未来感</strong>。</p>
+
+<p>具体来说，我用了几个原则：</p>
+
+<ul>
+  <li><strong>深色不是纯黑。</strong> 背景是带一点蓝的 <code>#05070d</code>，让长时间阅读不刺眼。</li>
+  <li><strong>强调色只用在「行动」和「状态」上。</strong> 电光青负责交互，紫罗兰负责叙事，荧光绿只表示「在线 / 成功」。</li>
+  <li><strong>网格和轨道是装饰，不是噪音。</strong> 它们提供结构感，但透明度都控制在 10% 以下。</li>
+  <li><strong>动效必须可关闭。</strong> 所有动画都尊重 <code>prefers-reduced-motion</code>。</li>
+</ul>
+
+<p>字体也是一个刻意的选择：标题用 <code>Segoe UI Variable Display</code> / <code>Bahnschrift</code>，正文用系统无衬线，代码用 <code>Cascadia Code</code>。不加载外部字体，首屏没有字体闪烁，中文也能回退到微软雅黑。</p>
+
+<h2 id="writing">写作：把摩擦降到最低</h2>
+
+<p>一个博客能不能长期写下去，取决于从「有一个想法」到「发布」之间的摩擦有多大。我的流程是：</p>
+
+<ol>
+  <li>在 Obsidian 里写一个粗糙的 Markdown 草稿。</li>
+  <li>把正文转成 HTML 片段，放进 <code>content/posts/</code>。</li>
+  <li>在 <code>site.json</code> 里加一条元数据。</li>
+  <li>运行 <code>python build.py</code>，本地预览。</li>
+  <li><code>git commit &amp;&amp; git push</code>，GitHub Actions 或 Pages 自动发布。</li>
+</ol>
+
+<p>听起来有几步，但实际不超过五分钟。关键是不要在写作过程中被排版分心：先写完，再调格式。文章的价值在观点，不在 CSS。</p>
+
+<h2 id="oauth">登录：为什么还要 GitHub OAuth</h2>
+
+<p>你可能会问：一个静态博客，为什么需要登录？</p>
+
+<p>我的答案有两层。第一，我希望读者可以用 GitHub 身份参与讨论，而不是注册又一个账号。第二，我想保留一个很小的「身份层」，未来可以扩展成收藏、订阅或读者留言，而不必把数据交给第三方平台。</p>
+
+<p>实现上，我用了 GitHub 官方 OAuth 2.0 的 Authorization Code + PKCE 流程。GitHub 的 token 接口不支持 CORS，所以需要一个很小的 Cloudflare Worker 做授权码交换。Worker 只返回公开资料和一枚 HMAC 签名的会话令牌，GitHub access token 永远不会进入浏览器。</p>
+
+<p>这部分代码放在 <code>oauth-worker/</code>，你可以直接部署，也可以完全忽略它——博客的核心阅读体验不依赖登录。</p>
+
+<h2 id="deploy">部署：把发布变成一次提交</h2>
+
+<p>站点发布在 GitHub Pages 上，发布目录是 <code>docs/</code>。没有服务器、没有数据库、没有月度账单。自定义域名和 HTTPS 都由 GitHub 处理。</p>
+
+<p>构建脚本会同时生成：</p>
+
+<ul>
+  <li><code>sitemap.xml</code> 和 <code>robots.txt</code>，方便搜索引擎收录。</li>
+  <li><code>feed.xml</code>，让 RSS 阅读器可以订阅。</li>
+  <li><code>manifest.webmanifest</code> 和 SVG 图标，支持添加到主屏幕。</li>
+  <li>每篇文章的 JSON-LD 结构化数据。</li>
+</ul>
+
+<p>这些东西不炫，但它们决定了一个博客能否被长期访问，而不是只在社交媒体上活三天。</p>
+
+<h2 id="conclusion">写在最后</h2>
+
+<p>做这个站点最大的收获，不是学会了某个新框架，而是重新确认了一件事：<strong>简单的架构，才能承载长期的内容。</strong></p>
+
+<p>如果你也想做一个自己的数字花园，我的建议是：不要先选技术栈，先写十篇文章。等你真正有了内容，再决定用什么工具。工具会过时，文字不会。</p>
+
+<p>欢迎通过 RSS 订阅，或者来 GitHub 找我聊聊。</p>

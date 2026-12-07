@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>设计系统不是组件库，而是一套决策语言 // NOVA</title>
+  <meta name="description" content="组件解决「长什么样」，设计系统解决「为什么这样」。聊聊令牌、约束和团队共识的真正价值。">
+  <meta name="author" content="Jiao">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="https://jiao2026-ai.github.io/nova-blog/posts/design-system-is-a-language.html">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="article">
+  <meta property="og:site_name" content="NOVA // DIGITAL GARDEN">
+  <meta property="og:title" content="设计系统不是组件库，而是一套决策语言 // NOVA">
+  <meta property="og:description" content="组件解决「长什么样」，设计系统解决「为什么这样」。聊聊令牌、约束和团队共识的真正价值。">
+  <meta property="og:url" content="https://jiao2026-ai.github.io/nova-blog/posts/design-system-is-a-language.html">
+  <meta property="og:image" content="https://jiao2026-ai.github.io/nova-blog/assets/img/og-cover.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="设计系统不是组件库，而是一套决策语言 // NOVA">
+  <meta name="twitter:description" content="组件解决「长什么样」，设计系统解决「为什么这样」。聊聊令牌、约束和团队共识的真正价值。">
+  <meta name="twitter:image" content="https://jiao2026-ai.github.io/nova-blog/assets/img/og-cover.png">
+  <link rel="icon" href="../assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="../assets/img/favicon.svg">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="NOVA // RSS" href="../feed.xml">
+  <link rel="preload" href="../assets/css/main.css" as="style">
+  <link rel="stylesheet" href="../assets/css/main.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nova-theme');
+        var theme = saved || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "设计系统不是组件库，而是一套决策语言", "description": "组件解决「长什么样」，设计系统解决「为什么这样」。聊聊令牌、约束和团队共识的真正价值。", "datePublished": "2026-10-22", "dateModified": "2026-10-22", "author": {"@type": "Person", "name": "Jiao", "url": "https://github.com/jiao2026-ai"}, "publisher": {"@type": "Person", "name": "Jiao"}, "mainEntityOfPage": "https://jiao2026-ai.github.io/nova-blog/posts/design-system-is-a-language.html", "image": "https://jiao2026-ai.github.io/nova-blog/assets/img/og-cover.png", "keywords": "Design System, Tokens, Product", "inLanguage": "zh-CN"}</script>
+</head>
+<body class="post" data-root="../" data-page="writing">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  
+<header class="site-header" id="siteHeader">
+  <div class="header-inner container">
+    <a class="brand" href="../index.html" aria-label="NOVA 首页">
+      <span class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 40 40" fill="none"><path d="M20 2.5 35.5 11.5v17L20 37.5 4.5 28.5v-17L20 2.5Z" stroke="currentColor" stroke-width="1.4"/><path d="M14.5 27V13.5L26 27V13.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="bevel"/><circle cx="20" cy="20" r="17.5" stroke="currentColor" stroke-width=".5" stroke-dasharray="1 5" opacity=".5"/></svg>
+      </span>
+      <span class="brand-type">NOVA<span class="brand-slash">//</span><span class="brand-sub">LOG</span></span>
+    </a>
+
+    <nav class="site-nav" aria-label="主导航">
+      <a class="nav-link" href="../index.html"><span class="nav-index">01</span>首页</a>
+      <a class="nav-link is-active" href="../index.html#writing"><span class="nav-index">02</span>文章</a>
+      <a class="nav-link" href="../index.html#projects"><span class="nav-index">03</span>项目</a>
+      <a class="nav-link" href="../index.html#about"><span class="nav-index">04</span>关于</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn search-trigger" type="button" data-search-open aria-label="搜索文章（Ctrl K）" title="搜索 / Ctrl K">
+        <svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+        <span class="search-key">⌘K</span>
+      </button>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="切换深色 / 浅色主题" title="切换主题">
+        <span class="theme-icon theme-sun"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></span>
+        <span class="theme-icon theme-moon"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5Z"/></svg></span>
+      </button>
+      <div class="auth-slot" id="authSlot">
+        <button class="btn btn-login" type="button" data-auth-open aria-haspopup="dialog" aria-controls="authModal">
+          <svg class="btn-gh" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub 登录</span>
+        </button>
+      </div>
+      <button class="menu-btn" type="button" aria-label="打开菜单" aria-expanded="false" aria-controls="mobileMenu" data-menu-toggle>
+        <span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="header-line" aria-hidden="true"><span></span></div>
+</header>
+
+<div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+  <div class="mobile-menu-inner">
+    <p class="mobile-kicker">NAVIGATION / 2026</p>
+    <nav aria-label="移动端导航">
+      <a href="../index.html"><span>01</span>首页</a>
+      <a href="../index.html#writing"><span>02</span>文章</a>
+      <a href="../index.html#projects"><span>03</span>项目</a>
+      <a href="../index.html#about"><span>04</span>关于</a>
+      <a href="../index.html#contact"><span>05</span>联系</a>
+    </nav>
+    <div class="mobile-menu-foot">
+      <a href="https://github.com/jiao2026-ai" target="_blank" rel="noopener noreferrer">GitHub <svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v14h14v-4M13 3h8v8M21 3l-9 9"/></svg></a>
+      <a href="mailto:jiao2026-ai@users.noreply.github.com">Email <svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H5v14h14v-4M13 3h8v8M21 3l-9 9"/></svg></a>
+    </div>
+  </div>
+</div>
+
+
+  <main id="main">
+    <article class="post-page">
+  <header class="post-hero">
+    <div class="container">
+      <a class="back-link" href="../index.html#writing"><span aria-hidden="true">←</span> 返回文章列表</a>
+      <div class="post-kicker">
+        <span class="post-category">设计 / 系统</span>
+        <span>2026.10.22</span>
+        <span>6 min</span>
+      </div>
+      <h1 class="post-title">设计系统不是组件库，而是一套决策语言</h1>
+      <p class="post-deck">组件解决「长什么样」，设计系统解决「为什么这样」。聊聊令牌、约束和团队共识的真正价值。</p>
+      <div class="post-byline">
+        <img src="../assets/img/avatar-j.svg" alt="" width="40" height="40">
+        <div><strong>Jiao</strong><span>Creative Developer · AI Explorer</span></div>
+        <div class="post-tags"><span>Design System</span><span>Tokens</span><span>Product</span></div>
+      </div>
+    </div>
+    <div class="post-cover cover-design" aria-hidden="true">
+      <div class="cover-grid"></div>
+      <div class="cover-orb"></div>
+      <span class="cover-index">04</span>
+      <span class="cover-word">SYSTEM</span>
+      <span class="cover-meta">NOVA / JOURNAL / 2026.10.22</span>
+    </div>
+  </header>
+
+  <div class="container post-layout">
+    <aside class="post-toc" aria-label="文章目录">
+      <p class="toc-label">ON THIS PAGE</p>
+      <nav id="toc"><a href="#components-are-output"><span>01</span>组件只是输出，不是系统本身</a><a href="#tokens-are-constraints"><span>02</span>令牌不是变量，是约束</a><a href="#decision-records"><span>03</span>把决策写下来：ADR 的价值</a><a href="#documentation"><span>04</span>文档不是说明书，是训练材料</a><a href="#governance"><span>05</span>治理：让系统能被挑战</a><a href="#conclusion"><span>06</span>结论：系统是一种共同语言</a></nav>
+      <div class="toc-progress"><span>READING</span><b id="tocPercent">0%</b></div>
+    </aside>
+
+    <div class="post-body" id="postBody">
+      <p>很多团队做设计系统的起点，是数一数自己有多少个按钮。于是他们花三个月把按钮、输入框、弹窗统一了一遍，发了一篇博客，宣布「设计系统上线」。半年后，产品里又长出了 37 个新的按钮变体。</p>
+
+<p>问题不在于组件做得不够多，而在于他们做的是<strong>组件库</strong>，不是<strong>设计系统</strong>。组件库回答「长什么样」，设计系统回答「为什么这样，以及什么时候可以不一样」。</p>
+
+<h2 id="components-are-output">组件只是输出，不是系统本身</h2>
+
+<p>一个组件库的核心资产是代码；一个设计系统的核心资产是<strong>决策</strong>。决策包括：</p>
+
+<ul>
+  <li>为什么主按钮只能用一种强调色？</li>
+  <li>为什么表格的行高是 44px，而不是 40px？</li>
+  <li>为什么危险操作需要二次确认，而删除草稿不需要？</li>
+  <li>为什么移动端的弹窗从底部出现，而不是居中？</li>
+</ul>
+
+<p>这些问题的答案，决定了组件在具体场景里怎么用。如果它们只存在于某位设计师的脑子里，那么组件库越完整，团队的分歧反而越大——因为每个人都有了一套「看起来统一」的工具，却对「什么时候该用哪个」有不同理解。</p>
+
+<blockquote>
+  <p>设计系统的目标，不是让所有页面长得一样，而是让所有决策有一致的依据。</p>
+</blockquote>
+
+<h2 id="tokens-are-constraints">令牌不是变量，是约束</h2>
+
+<p>很多团队把 design token 理解成「把颜色和间距抽成变量」。这当然有用，但它只完成了第一步。真正的令牌系统应该表达<strong>语义</strong>和<strong>约束</strong>：</p>
+
+<pre><code>// 原始值：只允许在 token 层出现
+--cyan-500: #06b6d4;
+--slate-900: #0f172a;
+
+// 语义层：组件只消费这一层
+--color-surface-default: var(--slate-900);
+--color-text-primary: #e9f1ff;
+--color-action-primary: var(--cyan-500);
+
+// 组件层：表达具体角色
+--button-primary-bg: var(--color-action-primary);
+--button-primary-fg: #001014;</code></pre>
+
+<p>三层结构的关键，是<strong>组件不能直接引用原始值</strong>。一旦某个按钮写了 <code>#06b6d4</code>，主题切换、对比度调整、品牌换色都会失效。我们用 lint 规则强制这一点：在组件目录里出现十六进制颜色，CI 直接失败。</p>
+
+<p>约束还包括「不允许的组合」。比如，我们规定：</p>
+
+<table>
+  <thead><tr><th>规则</th><th>原因</th></tr></thead>
+  <tbody>
+    <tr><td>正文文本对比度 ≥ 4.5:1</td><td>WCAG AA，低视力用户可读</td></tr>
+    <tr><td>主要操作每屏最多 1 个</td><td>避免注意力竞争</td></tr>
+    <tr><td>危险色不能用于非破坏性操作</td><td>建立稳定的危险信号</td></tr>
+    <tr><td>间距只能使用 4 的倍数</td><td>保证节奏一致，降低沟通成本</td></tr>
+  </tbody>
+</table>
+
+<p>这些规则看起来限制了自由，实际上减少了每一次设计评审的争论。大家不再讨论「这个 6px 还是 8px 更好看」，而是回到「它属于哪个语义层级」。</p>
+
+<h2 id="decision-records">把决策写下来：ADR 的价值</h2>
+
+<p>设计系统最容易被忽视的文档，不是组件 API，而是<strong>决策记录</strong>。我们借鉴了软件架构里的 ADR（Architecture Decision Record），为每个重要决策写一页：</p>
+
+<pre><code># ADR-014：为什么禁用全屏加载遮罩
+
+## 状态
+已采纳 / 2026-08-12
+
+## 背景
+全屏遮罩会阻断用户对页面的控制感，
+在慢网络下尤其容易引发「卡死」的错觉。
+
+## 决策
+默认使用局部骨架屏；
+仅在一级路由切换且预计耗时 &gt; 800ms 时，
+允许使用顶部进度条。
+
+## 后果
+- 需要为每个数据区域提供骨架态
+- 设计稿必须包含加载态
+- 旧页面的全屏遮罩将在 Q4 前迁移</code></pre>
+
+<p>ADR 的好处是，它把「谁拍板、为什么、代价是什么」固定下来。新同学不需要问「为什么不能用全屏 loading」，查 ADR 就能理解上下文；老同学也不会在半年后重新争论同一个问题。</p>
+
+<h2 id="documentation">文档不是说明书，是训练材料</h2>
+
+<p>我见过最没用的设计系统文档，是一页又一页的组件属性表。它告诉你怎么传参，却不告诉你什么时候该用这个组件。好的文档应该像一位耐心的同事，先讲场景，再讲用法：</p>
+
+<ul>
+  <li><strong>什么时候用</strong>：这个组件解决什么问题，不解决什么问题。</li>
+  <li><strong>什么时候不用</strong>：常见误用，以及应该替代的方案。</li>
+  <li><strong>可访问性</strong>：键盘、读屏、对比度、动效偏好。</li>
+  <li><strong>内容规范</strong>：按钮文案的长度、语气、大小写。</li>
+</ul>
+
+<p>我们最近把每个组件的文档都加了一段「反例」。比如在 Dialog 文档里，明确写出「不要用 Dialog 展示需要频繁对照的长表单」。这比十条正面描述都有效，因为设计师能立刻认出自己正在犯的错误。</p>
+
+<h2 id="governance">治理：让系统能被挑战</h2>
+
+<p>设计系统最容易死掉的方式，是变成「总部制定的规则」。业务团队觉得它慢、不适用，于是绕开它，自己造轮子。为了避免这种情况，我们设了三条治理机制：</p>
+
+<ol>
+  <li><strong>每周一次开放评审。</strong> 任何人都可以带一个真实场景来，讨论现有组件是否适用。不搞设计系统团队的一言堂。</li>
+  <li><strong>贡献路径明确。</strong> 新组件不是「提需求等排期」，而是可以自己提 PR，只要通过可访问性、令牌和文档三项检查。</li>
+  <li><strong>定期删除。</strong> 每季度盘点使用率为零的组件，公开标记废弃。系统需要新陈代谢，而不是只增不减。</li>
+</ol>
+
+<p>第三条尤其反直觉。大多数团队舍不得删组件，结果组件库越来越臃肿，新人学习成本越来越高。我们现在的原则是：<strong>如果一个组件连续两个季度没有新增使用，就进入废弃流程。</strong> 删除比添加更能体现系统的品味。</p>
+
+<h2 id="conclusion">结论：系统是一种共同语言</h2>
+
+<p>设计系统最终交付的，不是一套组件，而是一套团队可以共同使用的语言。它让设计师、工程师和产品经理在讨论界面时，有共同的词汇、共同的约束和共同的判断标准。</p>
+
+<p>如果你正准备开始做设计系统，我的建议是：先不要写组件。先花两周，把团队最常争论的十个决策写下来，形成 ADR；再把颜色、间距、字体收敛成三层令牌；最后才动手做第一个组件。顺序反过来，你得到的只会是一个更漂亮的组件库，而不是一个能活过两年的系统。</p>
+
+      <div class="post-end">
+        <span class="post-end-line"></span>
+        <span class="post-end-mark">EOF</span>
+        <span class="post-end-line"></span>
+      </div>
+      <div class="post-share">
+        <span>这篇有帮到你？</span>
+        <a href="https://github.com/jiao2026-ai" target="_blank" rel="noopener noreferrer">在 GitHub 上聊聊 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="container post-pagination" aria-label="上一篇 / 下一篇">
+    <a class="pagination-link prev" href="edge-first-inference.html"><span class="pagination-dir">← PREV</span><strong>Edge First：把推理搬到离用户 10 毫秒的地方</strong></a><a class="pagination-link next" href="one-year-of-open-source.html"><span class="pagination-dir">NEXT →</span><strong>开源一年，我学到的 7 件事</strong></a>
+  </nav>
+
+  <section class="comments-section" id="comments">
+    <div class="container comments-inner">
+      <div class="comments-head">
+        <div>
+          <p class="section-kicker">DISCUSSION / GITHUB</p>
+          <h2>继续这场讨论</h2>
+        </div>
+        <p>使用 GitHub 账号授权后参与评论。<br>保持友善，保持具体。</p>
+      </div>
+      
+<div class="comments-placeholder">
+  <div class="comments-terminal">
+    <div class="comments-terminal-bar"><span>guestbook.log</span><span>● ● ●</span></div>
+    <p><span class="prompt">$</span> connect --via github</p>
+    <p class="dim">// GitHub Discussions 评论区正在接入</p>
+    <p class="dim">// 你也可以直接到 GitHub 继续交流</p>
+    <a class="btn btn-outline" href="https://github.com/jiao2026-ai" target="_blank" rel="noopener noreferrer"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> 打开 GitHub <span aria-hidden="true">↗</span></a>
+  </div>
+  <p class="comments-note">评论由 GitHub 官方 OAuth 授权提供身份。你的公开用户名与头像会显示在评论区。</p>
+</div>
+
+    </div>
+  </section>
+</article>
+
+  </main>
+
+  
+<footer class="site-footer">
+  <div class="container footer-top">
+    <div class="footer-brand">
+      <a class="brand" href="../index.html" aria-label="NOVA 首页">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 40 40" fill="none"><path d="M20 2.5 35.5 11.5v17L20 37.5 4.5 28.5v-17L20 2.5Z" stroke="currentColor" stroke-width="1.4"/><path d="M14.5 27V13.5L26 27V13.5" stroke="currentColor" stroke-width="1.8" stroke-linejoin="bevel"/></svg>
+        </span>
+        <span class="brand-type">NOVA<span class="brand-slash">//</span><span class="brand-sub">LOG</span></span>
+      </a>
+      <p>保持好奇，持续构建。<br>用代码记录，用文字思考。</p>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label">EXPLORE</p>
+      <a href="../index.html">首页</a>
+      <a href="../index.html#writing">文章</a>
+      <a href="../index.html#projects">项目</a>
+      <a href="../index.html#about">关于</a>
+    </div>
+    <div class="footer-col">
+      <p class="footer-label">ELSEWHERE</p>
+      <a href="https://github.com/jiao2026-ai" target="_blank" rel="noopener noreferrer"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg><span>GitHub</span></a><a href="mailto:jiao2026-ai@users.noreply.github.com" target="_blank" rel="noopener noreferrer"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5.5h18v13H3z"/><path d="m3 6 9 7 9-7"/></svg><span>Email</span></a><a href="../feed.xml" target="_blank" rel="noopener noreferrer"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19a1 1 0 1 0 0-2 1 1 0 0 0 0 2Z"/><path d="M4 11a9 9 0 0 1 9 9M4 5a15 15 0 0 1 15 15"/></svg><span>RSS</span></a>
+    </div>
+    <div class="footer-col footer-status">
+      <p class="footer-label">SYSTEM</p>
+      <span class="status-line"><i></i> All systems normal</span>
+      <span>Last build / 2026.12.07</span>
+      <span>China · UTC+8</span>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <span>© 2026 NOVA. CODE &amp; COURAGE.</span>
+    <span class="footer-center">DESIGNED &amp; BUILT WITH CURIOSITY</span>
+    <span>POWERED BY <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GITHUB PAGES</a></span>
+  </div>
+</footer>
+
+  
+<div class="search-overlay" id="searchOverlay" role="dialog" aria-modal="true" aria-labelledby="searchTitle" hidden>
+  <div class="search-panel">
+    <div class="search-head">
+      <span id="searchTitle">SEARCH // 索引</span>
+      <button type="button" class="search-close" data-search-close>ESC</button>
+    </div>
+    <div class="search-input-wrap">
+      <svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m16.5 16.5 4 4"/></svg>
+      <input id="searchInput" type="search" placeholder="搜索文章、标签或关键词…" autocomplete="off" spellcheck="false" aria-label="搜索关键词">
+    </div>
+    <div class="search-results" id="searchResults">
+      <p class="search-empty">输入关键词开始检索。试试「Agent」「WebGPU」「设计系统」。</p>
+    </div>
+    <div class="search-foot">
+      <span><kbd>↑</kbd><kbd>↓</kbd> 选择</span>
+      <span><kbd>↵</kbd> 打开</span>
+      <span><kbd>esc</kbd> 关闭</span>
+      <span class="search-count" id="searchCount"></span>
+    </div>
+  </div>
+</div>
+
+<div class="modal" id="authModal" role="dialog" aria-modal="true" aria-labelledby="authTitle" hidden>
+  <div class="modal-backdrop" data-auth-close></div>
+  <div class="modal-card auth-card">
+    <button class="modal-close" type="button" data-auth-close aria-label="关闭"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m5 5 14 14M19 5 5 19"/></svg></button>
+    <div class="auth-card-head">
+      <span class="auth-mark"><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg></span>
+      <div>
+        <p class="section-kicker">IDENTITY LAYER / OAUTH 2.0</p>
+        <h2 id="authTitle">使用 GitHub 登录</h2>
+      </div>
+    </div>
+    <div id="authModalBody">
+      <p class="auth-desc">通过 GitHub 官方 OAuth 网页授权验证身份。我们只会读取你的公开资料，不会访问你的仓库或代码。</p>
+      <div class="auth-scopes">
+        <span><svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 1.8 6.2L20 10l-6.2 1.8L12 18l-1.8-6.2L4 10l6.2-1.8L12 2Z"/></svg> read:user</span>
+        <span>公开资料</span>
+        <span>随时可撤销</span>
+      </div>
+      <button class="btn btn-primary btn-block" type="button" data-auth-login>
+        <svg class="" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> 继续前往 GitHub
+      </button>
+      <p class="auth-fine">授权后将返回本站。登录状态仅保存在当前浏览器。</p>
+    </div>
+  </div>
+</div>
+
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="../assets/js/config.js"></script>
+  <script src="../assets/js/posts.js"></script>
+  <script src="../assets/js/main.js"></script>
+  <script src="../assets/js/oauth.js"></script>
+</body>
+</html>

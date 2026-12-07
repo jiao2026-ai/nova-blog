@@ -1,0 +1,14 @@
+name = "nova-oauth"
+main = "worker.js"
+compatibility_date = "2026-01-01"
+
+# 1) Replace with your GitHub Pages origin (no trailing slash).
+#    You can allow multiple origins: "https://a.github.io,https://blog.example.com"
+[vars]
+ALLOWED_ORIGIN = "https://YOUR_USERNAME.github.io"
+REDIRECT_URI = "https://YOUR_USERNAME.github.io/tech-blog/oauth-callback.html"
+
+# 2) Secrets — never put these in this file:
+#    npx wrangler secret put GITHUB_CLIENT_ID
+#    npx wrangler secret put GITHUB_CLIENT_SECRET
+#    npx wrangler secret put SESSION_SECRET

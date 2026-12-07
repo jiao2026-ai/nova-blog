@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>GitHub 授权中 // NOVA</title>
+  <link rel="stylesheet" href="assets/css/main.css">
+  <style>
+    .callback-page { min-height: 100vh; display: grid; place-items: center; padding: 24px; }
+    .callback-card { width: min(560px, 100%); border: 1px solid var(--line); background: var(--surface); padding: 36px; position: relative; }
+    .callback-card h1 { font-size: clamp(1.6rem, 4vw, 2.2rem); margin: 18px 0 12px; }
+    .callback-card p { color: var(--muted); line-height: 1.8; }
+    .callback-status { margin-top: 24px; font-family: var(--mono); font-size: .8rem; color: var(--cyan); }
+    .callback-card .btn { margin-top: 26px; }
+    .callback-spinner { width: 42px; height: 42px; border: 2px solid var(--line); border-top-color: var(--cyan); border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body class="callback-page">
+  <main class="callback-card">
+    <div class="callback-spinner" id="spinner" aria-hidden="true"></div>
+    <p class="section-kicker">OAUTH 2.0 / CALLBACK</p>
+    <h1 id="callbackTitle">正在验证 GitHub 授权…</h1>
+    <p id="callbackMessage">请不要关闭这个窗口。授权码只会在服务器之间交换，不会暴露在浏览器中。</p>
+    <p class="callback-status" id="callbackStatus">[ .. ] waiting for github</p>
+    <a class="btn btn-outline" id="callbackBack" href="index.html" hidden>返回首页 <span aria-hidden="true">↗</span></a>
+  </main>
+  <script src="assets/js/config.js"></script>
+  <script src="assets/js/oauth.js"></script>
+  <script>
+    window.addEventListener('DOMContentLoaded', function () {
+      if (window.NOVAOAuth) window.NOVAOAuth.handleCallback();
+    });
+  </script>
+</body>
+</html>

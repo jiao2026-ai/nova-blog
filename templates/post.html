@@ -1,0 +1,64 @@
+<article class="post-page">
+  <header class="post-hero">
+    <div class="container">
+      <a class="back-link" href="{{ROOT}}index.html#writing"><span aria-hidden="true">←</span> 返回文章列表</a>
+      <div class="post-kicker">
+        <span class="post-category">{{CATEGORY}}</span>
+        <span>{{DISPLAY_DATE}}</span>
+        <span>{{READ_TIME}}</span>
+      </div>
+      <h1 class="post-title">{{TITLE}}</h1>
+      <p class="post-deck">{{EXCERPT}}</p>
+      <div class="post-byline">
+        <img src="{{ROOT}}{{AVATAR}}" alt="" width="40" height="40">
+        <div><strong>{{NAME}}</strong><span>{{ROLE}}</span></div>
+        <div class="post-tags">{{TAGS}}</div>
+      </div>
+    </div>
+    <div class="post-cover cover-{{COVER}}" aria-hidden="true">
+      <div class="cover-grid"></div>
+      <div class="cover-orb"></div>
+      <span class="cover-index">{{NUMBER}}</span>
+      <span class="cover-word">{{COVER_WORD}}</span>
+      <span class="cover-meta">NOVA / JOURNAL / {{DISPLAY_DATE}}</span>
+    </div>
+  </header>
+
+  <div class="container post-layout">
+    <aside class="post-toc" aria-label="文章目录">
+      <p class="toc-label">ON THIS PAGE</p>
+      <nav id="toc">{{TOC}}</nav>
+      <div class="toc-progress"><span>READING</span><b id="tocPercent">0%</b></div>
+    </aside>
+
+    <div class="post-body" id="postBody">
+      {{BODY}}
+      <div class="post-end">
+        <span class="post-end-line"></span>
+        <span class="post-end-mark">EOF</span>
+        <span class="post-end-line"></span>
+      </div>
+      <div class="post-share">
+        <span>这篇有帮到你？</span>
+        <a href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">在 GitHub 上聊聊 <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </div>
+
+  <nav class="container post-pagination" aria-label="上一篇 / 下一篇">
+    {{PAGINATION}}
+  </nav>
+
+  <section class="comments-section" id="comments">
+    <div class="container comments-inner">
+      <div class="comments-head">
+        <div>
+          <p class="section-kicker">DISCUSSION / GITHUB</p>
+          <h2>继续这场讨论</h2>
+        </div>
+        <p>使用 GitHub 账号授权后参与评论。<br>保持友善，保持具体。</p>
+      </div>
+      {{COMMENTS}}
+    </div>
+  </section>
+</article>

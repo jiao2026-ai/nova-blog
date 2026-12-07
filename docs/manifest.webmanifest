@@ -1,0 +1,17 @@
+{
+  "name": "NOVA // Digital Garden",
+  "short_name": "NOVA",
+  "description": "Jiao 的数字花园：关于 AI Agent、WebGPU、边缘计算与产品设计的长期笔记。保持好奇，持续构建。",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#05070d",
+  "theme_color": "#05070d",
+  "icons": [
+    {
+      "src": "assets/img/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

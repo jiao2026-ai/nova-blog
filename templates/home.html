@@ -1,0 +1,181 @@
+<section class="hero" id="home">
+  <div class="hero-grid container">
+    <div class="hero-copy">
+      <p class="eyebrow reveal"><span class="pulse-dot"></span> AVAILABLE FOR SELECT PROJECTS <span class="eyebrow-sep">/</span> 2026</p>
+      <h1 class="hero-title">
+        <span class="line reveal">把想法</span>
+        <span class="line reveal" data-delay="1">编译成<span class="accent">现实</span><span class="title-cursor" aria-hidden="true"></span></span>
+      </h1>
+      <p class="hero-lede reveal" data-delay="2">我是 <strong>{{NAME}}</strong>，一名在 AI 与界面之间工作的独立开发者。这里记录我的构建过程、技术判断，以及那些还没有答案的问题。</p>
+      <div class="hero-actions reveal" data-delay="3">
+        <a class="btn btn-primary" href="#writing"><span>开始阅读</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        <a class="btn btn-outline" href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .96-.31 3.15 1.18a10.9 10.9 0 0 1 5.74 0c2.18-1.49 3.14-1.18 3.14-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg> GitHub 主页 <span class="arrow">↗</span></a>
+      </div>
+      <div class="hero-meta reveal" data-delay="4">
+        <span><i class="meta-dot"></i> {{LOCATION}}</span>
+        <span>{{TIMEZONE}}</span>
+        <span>Open to remote</span>
+      </div>
+    </div>
+
+    <div class="hero-visual reveal" data-delay="2">
+      <div class="terminal-wrap">
+        <div class="terminal-glow" aria-hidden="true"></div>
+        <div class="terminal">
+          <div class="terminal-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="terminal-title">nova@localhost: ~/digital-garden</span>
+            <span class="terminal-badge">LIVE</span>
+          </div>
+          <div class="terminal-body" aria-label="终端演示">
+            <div class="t-line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+            <div class="t-line out">NOVA — creative developer / AI explorer</div>
+            <div class="t-line"><span class="prompt">$</span> <span class="cmd">cat mission.txt</span></div>
+            <div class="t-line out">在比特与想象力之间，构建有温度的产品。</div>
+            <div class="t-line"><span class="prompt">$</span> <span class="cmd">./start.sh --future</span></div>
+            <div class="t-line out success">[ok] system online</div>
+            <div class="t-line"><span class="prompt">$</span> <span class="cmd">echo $STATUS</span><span class="type-cursor" aria-hidden="true"></span></div>
+          </div>
+          <div class="terminal-foot"><span>UTF-8</span><span>zsh</span><span class="term-live"><i></i> connected</span></div>
+        </div>
+      </div>
+      <div class="orbit orbit-a" aria-hidden="true"></div>
+      <div class="orbit orbit-b" aria-hidden="true"></div>
+      <div class="floating-chip chip-a" aria-hidden="true"><span>GPU</span><b>98%</b></div>
+      <div class="floating-chip chip-b" aria-hidden="true"><span>LATENCY</span><b>8ms</b></div>
+      <div class="hero-watermark" aria-hidden="true">NOVA</div>
+    </div>
+  </div>
+  <div class="scroll-cue" aria-hidden="true"><span>SCROLL</span><i></i></div>
+</section>
+
+<section class="stats-strip" aria-label="站点数据">
+  <div class="container stats-grid">{{STATS}}</div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="marquee-track">{{MARQUEE}}{{MARQUEE}}</div>
+</div>
+
+<section class="section writing" id="writing">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">01 / SELECTED WRITING</p>
+        <h2 class="section-title">最近写下的<span class="accent">思考</span></h2>
+      </div>
+      <p class="section-note">关于 AI、界面与工程的长期笔记。<br>不追热点，只记录真正改变我判断的东西。</p>
+    </div>
+
+    <div class="featured-grid">{{FEATURED}}</div>
+
+    <div class="filter-bar" role="group" aria-label="文章筛选">{{FILTERS}}</div>
+    <div class="post-list" id="postList">{{POST_ROWS}}</div>
+    <div class="writing-foot">
+      <p>共 <span id="postCount">{{POST_COUNT}}</span> 篇公开笔记</p>
+      <a href="feed.xml">订阅 RSS <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+</section>
+
+<section class="section projects" id="projects">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">02 / SELECTED WORK</p>
+        <h2 class="section-title">正在构建的<span class="accent">东西</span></h2>
+      </div>
+      <p class="section-note">一些开源项目、内部工具，<br>以及还没有名字的实验。</p>
+    </div>
+    <div class="project-grid">{{PROJECTS}}</div>
+  </div>
+</section>
+
+<section class="section about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual">
+        <div class="avatar-frame">
+          <div class="avatar-grid" aria-hidden="true"></div>
+          <img src="{{AVATAR}}" alt="{{NAME}} 的头像" width="320" height="320">
+          <span class="avatar-scan" aria-hidden="true"></span>
+          <span class="avatar-corner tl" aria-hidden="true"></span>
+          <span class="avatar-corner tr" aria-hidden="true"></span>
+          <span class="avatar-corner bl" aria-hidden="true"></span>
+          <span class="avatar-corner br" aria-hidden="true"></span>
+        </div>
+        <div class="code-card">
+          <div class="code-card-head"><span>identity.json</span><span>●</span></div>
+          <pre><code>{
+  <span class="k">"name"</span>: <span class="s">"{{NAME}}"</span>,
+  <span class="k">"role"</span>: <span class="s">"{{ROLE}}"</span>,
+  <span class="k">"base"</span>: <span class="s">"{{LOCATION}}"</span>,
+  <span class="k">"status"</span>: <span class="s">"building"</span>
+}</code></pre>
+        </div>
+        <div class="availability-card">
+          <span class="pulse-dot"></span>
+          <div><strong>Open for collaborations</strong><span>AI 产品 / 设计工程 / 开源</span></div>
+        </div>
+      </div>
+
+      <div class="about-copy">
+        <p class="section-kicker">03 / ABOUT</p>
+        <h2 class="about-title">在代码与叙事之间，<br>寻找<span class="accent">第三种可能</span>。</h2>
+        <p>我相信最好的技术产品，应该像一段好文字：结构清晰，克制，但在关键处有温度。过去几年，我在创业公司与开源社区之间来回，做过设计系统、开发者工具，也带过小团队把 AI 原型推上生产环境。</p>
+        <p>现在，我把大部分时间花在三件事上：让 Agent 真正完成工作、把复杂界面做得更安静、以及写下那些值得被复用的判断。</p>
+        <div class="skill-chips">{{SKILL_CHIPS}}</div>
+        <div class="about-links">
+          <a href="{{GITHUB_URL}}" target="_blank" rel="noopener noreferrer">GitHub <span>↗</span></a>
+          <a href="mailto:{{EMAIL}}">Email <span>↗</span></a>
+          <a href="feed.xml">RSS <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="activity-panel">
+      <div class="activity-head">
+        <div>
+          <p class="section-kicker">GITHUB / ACTIVITY</p>
+          <h3>持续提交，偶尔休息。</h3>
+        </div>
+        <div class="activity-legend"><span>Less</span><i class="l0"></i><i class="l1"></i><i class="l2"></i><i class="l3"></i><i class="l4"></i><span>More</span></div>
+      </div>
+      <div class="activity-scroll">
+        <div class="activity-months" id="activityMonths" aria-hidden="true"></div>
+        <div class="activity-graph" id="activityGraph" role="img" aria-label="过去一年的 GitHub 提交活跃度示意图"></div>
+      </div>
+      <p class="activity-note">* 示意图，按日期确定性生成；接入 GitHub API 后可替换为真实数据。</p>
+    </div>
+  </div>
+</section>
+
+<section class="section now" id="now">
+  <div class="container">
+    <div class="section-head">
+      <div>
+        <p class="section-kicker">04 / NOW</p>
+        <h2 class="section-title">此刻的<span class="accent">坐标</span></h2>
+      </div>
+      <p class="section-note">最后更新：2026.12.07<br>一份公开的「现在进行时」。</p>
+    </div>
+    <div class="now-grid">{{NOW}}</div>
+  </div>
+</section>
+
+<section class="section contact" id="contact">
+  <div class="container">
+    <div class="contact-card">
+      <div class="contact-copy">
+        <p class="section-kicker">05 / CONTACT</p>
+        <h2>有一个值得<br>构建的想法？</h2>
+        <p>无论是产品、开源，还是一篇还没想清楚的草稿，都欢迎写信给我。通常会在 48 小时内回复。</p>
+      </div>
+      <div class="contact-actions">
+        <a class="btn btn-primary btn-large" href="mailto:{{EMAIL}}"><span>{{EMAIL}}</span><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M11 5l5 5-5 5"/></svg></a>
+        <div class="contact-socials">{{CONTACT_SOCIALS}}</div>
+      </div>
+      <div class="contact-orbit" aria-hidden="true"><span></span><span></span><span></span></div>
+    </div>
+  </div>
+</section>

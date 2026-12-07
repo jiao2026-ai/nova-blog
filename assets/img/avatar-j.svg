@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 640" width="640" height="640">
+  <defs>
+    <radialGradient id="bg" cx="30%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#10233d"/>
+      <stop offset=".55" stop-color="#070c17"/>
+      <stop offset="1" stop-color="#04060c"/>
+    </radialGradient>
+    <linearGradient id="line" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#42f5ff"/>
+      <stop offset=".55" stop-color="#8ffaff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0" stop-color="#42f5ff"/>
+      <stop offset="1" stop-color="#a78bfa"/>
+    </linearGradient>
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M40 0H0v40" fill="none" stroke="#7fb6d8" stroke-width=".7" opacity=".13"/>
+    </pattern>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="8" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <rect width="640" height="640" fill="url(#bg)"/>
+  <rect width="640" height="640" fill="url(#grid)"/>
+  <circle cx="320" cy="300" r="244" fill="none" stroke="#42f5ff" stroke-width="1" opacity=".12"/>
+  <circle cx="320" cy="300" r="198" fill="none" stroke="#a78bfa" stroke-width="1" stroke-dasharray="2 9" opacity=".24"/>
+  <circle cx="320" cy="300" r="150" fill="none" stroke="#42f5ff" stroke-width="1" opacity=".1"/>
+
+  <g opacity=".55" stroke="#42f5ff" stroke-width="1">
+    <path d="M76 116h58M76 116v58" fill="none"/>
+    <path d="M564 116h-58M564 116v58" fill="none"/>
+    <path d="M76 524h58M76 524v-58" fill="none"/>
+    <path d="M564 524h-58M564 524v-58" fill="none"/>
+  </g>
+
+  <g filter="url(#glow)">
+    <path d="M258 206H430" fill="none" stroke="url(#mark)" stroke-width="16" stroke-linecap="square"/>
+    <path d="M374 206V382c0 52-38 86-92 86-38 0-67-20-80-50" fill="none" stroke="url(#mark)" stroke-width="16" stroke-linecap="square"/>
+  </g>
+
+  <circle cx="430" cy="206" r="4" fill="#42f5ff"/>
+  <circle cx="202" cy="418" r="4" fill="#a78bfa"/>
+  <circle cx="320" cy="56" r="2.5" fill="#b8ff5a" opacity=".8"/>
+
+  <g font-family="Consolas, 'Cascadia Code', monospace" fill="#8aa6c4">
+    <text x="76" y="570" font-size="13" letter-spacing="4">JIAO / CREATIVE DEVELOPER</text>
+    <text x="564" y="570" text-anchor="end" font-size="13" letter-spacing="4" fill="#42f5ff">SYSTEM ONLINE</text>
+  </g>
+  <text x="76" y="598" font-family="Consolas, 'Cascadia Code', monospace" font-size="10" letter-spacing="3" fill="#52657e">NOVA // DIGITAL GARDEN — 2026</text>
+</svg>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{TITLE}}</title>
+  <meta name="description" content="{{DESCRIPTION}}">
+  <meta name="author" content="{{NAME}}">
+  <meta name="theme-color" content="#05070d">
+  <meta name="color-scheme" content="dark light">
+  <link rel="canonical" href="{{CANONICAL}}">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="{{OG_TYPE}}">
+  <meta property="og:site_name" content="{{SITE_NAME}} // DIGITAL GARDEN">
+  <meta property="og:title" content="{{TITLE}}">
+  <meta property="og:description" content="{{DESCRIPTION}}">
+  <meta property="og:url" content="{{CANONICAL}}">
+  <meta property="og:image" content="{{OG_IMAGE}}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{TITLE}}">
+  <meta name="twitter:description" content="{{DESCRIPTION}}">
+  <meta name="twitter:image" content="{{OG_IMAGE}}">
+  <link rel="icon" href="{{ROOT}}assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="{{ROOT}}assets/img/favicon.svg">
+  <link rel="manifest" href="{{ROOT}}manifest.webmanifest">
+  <link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}} // RSS" href="{{ROOT}}feed.xml">
+  <link rel="preload" href="{{ROOT}}assets/css/main.css" as="style">
+  <link rel="stylesheet" href="{{ROOT}}assets/css/main.css">
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('nova-theme');
+        var theme = saved || 'dark';
+        document.documentElement.setAttribute('data-theme', theme);
+      } catch (e) {}
+      document.documentElement.classList.add('js');
+    })();
+  </script>
+  {{SEO}}
+</head>
+<body class="{{BODY_CLASS}}" data-root="{{ROOT}}" data-page="{{PAGE}}">
+  <a class="skip-link" href="#main">跳到主要内容</a>
+  <div class="grain" aria-hidden="true"></div>
+  <canvas id="fx" class="fx-canvas" aria-hidden="true"></canvas>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+
+  {{HEADER}}
+
+  <main id="main">
+    {{CONTENT}}
+  </main>
+
+  {{FOOTER}}
+  {{OVERLAYS}}
+
+  <div class="toast-stack" id="toastStack" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="{{ROOT}}assets/js/config.js"></script>
+  <script src="{{ROOT}}assets/js/posts.js"></script>
+  <script src="{{ROOT}}assets/js/main.js"></script>
+  <script src="{{ROOT}}assets/js/oauth.js"></script>
+</body>
+</html>
